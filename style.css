@@ -1,6 +1,6 @@
 *{
-    margin: 0px;
-    padding: 0px;
+    margin: 0;
+    padding: 0;
 }
 body{
     font-family: 'gabarito',sans-serif;
@@ -12,6 +12,10 @@ body{
     border-bottom: solid black 1px;
     gap: 10px;
     align-items: center;
+    position: sticky;
+    top: 0;
+    background-color: white;
+    z-index: 1;
 }
 .Navbar__s1__title{
     color: rgb(196, 31, 196);
@@ -29,6 +33,7 @@ body{
     border: none;
     font-size: 16px;
     width: 100%;
+    background-color: transparent
 }
 .Navbar__s2 input:focus{
     outline: none;
@@ -37,6 +42,25 @@ body{
     display: flex;
     gap: 10px;
     align-items: center;
+}
+/* my Learning Popup*/
+
+.Mylearning{
+    position: relative;
+    cursor: pointer;
+}
+.Mylearning__popup{
+    position: absolute;
+    background-color: white;
+    border: solid black 1px;
+    width 100px;
+    top: 150%;
+    padding: 20px;
+    right: 0;
+    display: none;
+}
+.Mylearning:hover .Mylearning__popup{
+    display: block;
 }
 
 .categories{
@@ -50,10 +74,47 @@ body{
     color: white;
     border-radius: 30px;
     padding: 10px;
+    cursor: pointer;
+    border: 1px solid rgb(196, 31, 196);
 
+}
+
+.categories p:hover{
+    transition: 1s;
+    background-color: transparent;
+    color: black;
+    border: solid rgb(196, 31, 196);
+}
+.sale-image{
+    position: relative;
 }
 .sale-image img{
     width: 100%;
+}
+.sale-image__offer{
+    background-color: white;
+    border: solid black 2px;
+    border-radius: 15px;
+    width: 35%;
+    padding: 2%;
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    animation-name: zoom;
+    animation-duration: 2s;
+    animation-fill-mode: forwards;
+    opacity: 0;
+
+}
+@keyframes zoom {
+    0%{
+        transform: scale(0);
+        opacity: o;
+    }
+    100%{
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 .recommended{
     padding: 10px;
@@ -68,7 +129,9 @@ body{
 
 }
 .course-card{
-    width: 350px;
+    flex-grow: 1;
+    flex-basis: 20%;
+    margin: 5px;
     
 }
 .course-card img{
@@ -134,7 +197,29 @@ body{
 
 .sale-image__offer {
     width: 80%;
-left: 10%;
+    left: 10%;
     top: 10%;
   }
 
+  /* Media Quries */
+  @media  screen and (max-width:800px) {
+  body{
+    font: size 10px;
+
+    
+  }
+}
+ @media  screen and (max-width:600px) {
+    .course-card{
+        flex-basis: 40%;
+    }
+.categories{
+    display: none;
+}
+.Navbar__s2, .Navbar__s3{
+    display: none;
+}
+navbar--s4{
+    display: block;
+}
+ }
